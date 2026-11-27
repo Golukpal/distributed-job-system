@@ -135,8 +135,8 @@ func (h *JobHandler) GetJob(c *fiber.Ctx) error {
 }
 
 func timeBoundContext(c *fiber.Ctx) (context.Context, context.CancelFunc) {
-	return context.WithTimeout(
-		context.Background(),
-		5*time.Second,
-	)
+    return context.WithTimeout(
+        c.Context(),
+        5*time.Second,
+    )
 }
