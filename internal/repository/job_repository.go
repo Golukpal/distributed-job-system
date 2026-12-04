@@ -30,33 +30,34 @@ func (r *JobRepository) CreateJob(
 ) (*model.Job, error) {
 
     query := `
-        INSERT INTO jobs (
-            type,
-            payload,
-            status,
-            max_attempts,
-            idempotency_key
-        )
-        VALUES ($1, $2, $3, $4, $5)
-        ON CONFLICT (idempotency_key)
-        WHERE idempotency_key IS NOT NULL
-        DO NOTHING
-        RETURNING
-            id,
-            type,
-            payload,
-            status,
-            attempts,
-            max_attempts,
-            scheduled_at,
-            started_at,
-            completed_at,
-            failed_at,
-            last_error,
-            idempotency_key,
-            created_at,
-            updated_at
-    `
+    INSERT INTO jobs (
+        type,
+        payload,
+        status,
+        max_attempts,
+        scheduled_at,
+        idempotency_key
+    )
+    VALUES ($1, $2, $3, $4, $5, $6)
+    ON CONFLICT (idempotency_key)
+    WHERE idempotency_key IS NOT NULL
+    DO NOTHING
+    RETURNING
+        id,
+        type,
+        payload,
+        status,
+        attempts,
+        max_attempts,
+        scheduled_at,
+        started_at,
+        completed_at,
+        failed_at,
+        last_error,
+        idempotency_key,
+        created_at,
+        updated_at
+`
 
     payload, err := json.Marshal(job.Payload)
     if err != nil {
