@@ -140,3 +140,17 @@ func isValidPayload(payload json.RawMessage) bool {
 
     return data != nil
 }
+
+func (s *JobService) GetJobByID(
+    ctx context.Context,
+    id string,
+) (*model.Job, error) {
+
+    job, err := s.Repo.GetJobByID(ctx, id)
+
+    if err != nil {
+        return nil, err
+    }
+
+    return job, nil
+}
