@@ -65,16 +65,17 @@ func (r *JobRepository) CreateJob(
     }
 
     result, err := scanJob(
-        r.DB.QueryRow(
-            ctx,
-            query,
-            job.Type,
-            payload,
-            model.JobPending,
-            job.MaxAttempts,
-            job.IdempotencyKey,
-        ),
-    )
+    r.DB.QueryRow(
+        ctx,
+        query,
+        job.Type,
+        payload,
+        model.JobPending,
+        job.MaxAttempts,
+        job.ScheduledAt,
+        job.IdempotencyKey,
+    ),
+)
 
     if err == nil {
         return result, nil
