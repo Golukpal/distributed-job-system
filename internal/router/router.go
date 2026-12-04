@@ -6,13 +6,17 @@ import (
 
     "github.com/Golukpal/job-distributor/internal/handler"
     "github.com/Golukpal/job-distributor/internal/repository"
+    "github.com/Golukpal/job-distributor/internal/service"
 )
 
 func SetupRoutes(app *fiber.App, db *pgxpool.Pool) {
     healthHandler := handler.NewHealthHandler(db)
 
     jobRepo := repository.NewJobRepository(db)
-    jobHandler := handler.NewJobHandler(jobRepo)
+
+    jobService := service.NewJobService(jobRepo)
+
+    jobHandler := handler.NewJobHandler(jobService)
 
     app.Get("/health", healthHandler.Check)
 
